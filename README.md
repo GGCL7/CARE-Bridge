@@ -17,10 +17,7 @@ This repository provides the core modelling, calibration, and statistical verifi
    - Stop-gradient auxiliary stream (`HumanPitfallPredictorHead`) predicting unassisted radiographic panel discrepancies.
 2. **Asymmetric Clinical Bayes & Contiguous Ordinal Conformal Calibration (`care_bridge/math_ops.py`)**:
    - Out-of-fold temperature scaling and finite-sample split Conformal Risk Control (`AsymmetricConformalClinicalGate`) producing interval-closed contiguous candidate stage sets across the `G1`–`G2` and `G2`–`G3` boundaries.
-3. **Matched Baselines & Supervision Controls (`care_bridge/baselines.py`, `train_and_eval.py`)**:
-   - Strict zero-clinical-exposure consensus training (`--supervision consensus_upper_mode` or `consensus_mean_tie`, gating empty masks and selecting validation checkpoints exclusively on blinded consensus labels) versus clinical-stage supervision (`--supervision clinical`).
-   - Matched comparators including `UNet++` with `CORAL`, `DINOv2`, `SAM-ViT`, noisy-label learning losses (`GCE`, `SCE`, small-loss `Co-Filtering`, `T-Revision`, forward transition-matrix correction), and unordered conformal baselines (`APS`, `RAPS`).
-4. **Statistical Inference (`statistical_inference.py`)**:
+3. **Statistical Inference (`statistical_inference.py`)**:
    - Paired cluster bootstrap ($B = 10,000$) for dual-reference $\Delta\text{QWK}$, difference-in-differences $\Delta\Delta\text{QWK}$, and `G1`–`G2` threshold accuracy gain difference ($\Delta\Delta\text{ThrAcc}$).
    - Two-way random-effects Efron–Stein additive jackknife (reader + case) $F$-tests with Satterthwaite degrees of freedom, Obuchowski–Rockette–Hillis (ORH) delete-one-case jackknife $F$-tests, Holm–Bonferroni adjustment, and Signal Detection Theory ($d'$, $c$).
 
@@ -33,7 +30,6 @@ This repository provides the core modelling, calibration, and statistical verifi
 ├── care_bridge/
 │   ├── __init__.py
 │   ├── anatomy_parser.py        # Stage-0 prompt-conditioned 4-structure dental anatomy U-Net
-│   ├── baselines.py             # DINOv2/SAM-ViT adapters, UNet++ CORAL, GCE/SCE/T-Revision, APS/RAPS
 │   ├── dataset.py               # De-identified clinical & public benchmark dataset loaders
 │   ├── losses.py                # Multi-stream CAREBridgeCriterion (clinical & zero-leak consensus modes)
 │   ├── math_ops.py              # Beer-Lambert deficit, WLS pulp flux, 2-pass MGS, Dawid-Skene EM, conformal gate
